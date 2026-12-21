@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="The personal portfolio of Md. Rafi — developer, learner, and problem solver.">
+  <title>Md. Rafi | Developer Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --surface: #111a2e;
+      --surface-2: #17233b;
+      --text: #edf2ff;
+      --muted: #a5b2cc;
+      --accent: #65d6c4;
+      --accent-2: #7aa7ff;
+      --border: rgba(170, 190, 225, .16);
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 80% 0%, rgba(57, 102, 174, .20), transparent 38rem),
+        radial-gradient(ellipse at 0% 35%, rgba(37, 150, 139, .10), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 16, 32, .82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: .04em; font-size: 1.05rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 22px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-button { display: none; border: 1px solid var(--border); color: var(--text); background: var(--surface); border-radius: 10px; padding: 8px 12px; }
+    .hero { min-height: 610px; display: grid; align-items: center; padding: 90px 0 75px; }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 55px; align-items: center; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .17em; font-size: .78rem; font-weight: 800; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.3rem); line-height: 1.05; letter-spacing: -.055em; margin: 18px 0; }
+    h1 span { color: var(--accent); }
+    .hero p { max-width: 620px; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 11px 19px; border-radius: 11px; font-weight: 750; border: 1px solid var(--border); transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { background: var(--accent); color: #07151a; border-color: var(--accent); }
+    .button.secondary { background: rgba(255,255,255,.03); }
+    .hero-card {
+      min-height: 310px; padding: 28px; border: 1px solid var(--border); border-radius: 24px;
+      background: linear-gradient(145deg, rgba(27, 43, 70, .95), rgba(15, 24, 42, .88));
+      box-shadow: 0 24px 80px rgba(0,0,0,.25); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .avatar { width: 82px; height: 82px; display: grid; place-items: center; border-radius: 22px; color: #07151a; background: linear-gradient(135deg, var(--accent), var(--accent-2)); font-size: 2rem; font-weight: 900; }
+    .hero-card h2 { margin: 24px 0 5px; font-size: 1.45rem; }
+    .hero-card p { margin: 0; font-size: .95rem; }
+    .location { color: var(--accent); font-size: .88rem; margin-top: 22px; }
+    section { padding: 76px 0; scroll-margin-top: 80px; }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading .eyebrow { margin-bottom: 8px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.2; margin: 0; letter-spacing: -.03em; }
+    .section-intro { color: var(--muted); max-width: 680px; margin: 12px 0 0; }
+    .about-grid, .project-grid, .skills-grid { display: grid; gap: 18px; }
+    .about-grid { grid-template-columns: 1.15fr .85fr; }
+    .panel, .project-card, .skill-card {
+      border: 1px solid var(--border); background: rgba(17, 26, 46, .78); border-radius: 18px; padding: 25px;
+    }
+    .panel p { color: var(--muted); margin: 0 0 13px; }
+    .panel p:last-child { margin-bottom: 0; }
+    .quick-facts { display: grid; gap: 14px; }
+    .fact { padding-bottom: 13px; border-bottom: 1px solid var(--border); }
+    .fact:last-child { border: 0; padding: 0; }
+    .fact strong { display: block; font-size: .9rem; }
+    .fact span { color: var(--muted); font-size: .92rem; }
+    .skills-grid { grid-template-columns: repeat(3, 1fr); }
+    .skill-card h3 { margin: 0 0 12px; font-size: 1.05rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 6px 10px; border-radius: 8px; color: #d9e6ff; background: var(--surface-2); border: 1px solid var(--border); font-size: .84rem; }
+    .project-grid { grid-template-columns: repeat(3, 1fr); }
+    .project-card { display: flex; flex-direction: column; min-height: 260px; }
+    .project-icon { font-size: 1.7rem; }
+    .project-card h3 { margin: 12px 0 8px; }
+    .project-card p { color: var(--muted); margin: 0 0 18px; font-size: .94rem; }
+    .project-card .tags { margin-top: auto; }
+    .note { color: var(--muted); font-size: .86rem; margin-top: 18px; }
+    .contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 25px; padding: 32px; border-radius: 22px; border: 1px solid var(--border); background: linear-gradient(120deg, rgba(29, 64, 80, .55), rgba(23, 35, 59, .8)); }
+    .contact-panel p { color: var(--muted); margin: 10px 0 0; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .social-links a { border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; color: var(--muted); font-size: .9rem; }
+    .social-links a:hover { color: var(--accent); border-color: var(--accent); }
+    footer { border-top: 1px solid var(--border); color: var(--muted); padding: 25px 0; font-size: .88rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding-top: 75px; }
+      .hero-card { min-height: 250px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-grid { grid-template-columns: 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, var(--max)); }
+      .nav { min-height: 62px; }
+      .menu-button { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 62px; left: 0; right: 0; padding: 18px 22px; background: #0e1729; border-bottom: 1px solid var(--border); flex-direction: column; gap: 12px; }
+      .nav-links.open { display: flex; }
+      .skills-grid { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      .hero { padding: 65px 0 55px; }
+      .panel, .project-card, .skill-card { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#home">RAFI<span>.</span></a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Hello, welcome to my portfolio</div>
+          <h1>I'm Md. <span>Rafi.</span></h1>
+          <p>A developer, learner, and problem solver from Bangladesh. I enjoy building useful software, exploring new technologies, and turning ideas into practical projects.</p>
+          <div class="actions">
+            <a class="button primary" href="#projects">Explore my work</a>
+            <a class="button secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Introduction card">
+          <div>
+            <div class="avatar" aria-hidden="true">R</div>
+            <h2>Curious by nature.<br>Building step by step.</h2>
+            <p>Interested in web applications, software engineering, and game development.</p>
+          </div>
+          <div class="location">⌖ Bangladesh</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">A little introduction</div>
+          <h2>About Me</h2>
+          <p class="section-intro">I like learning by building. My current interests include Java-based applications, database-backed systems, modern web technologies, and game development.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I'm from Bangladesh and continuously learning how to design and develop reliable, user-friendly software.</p>
+            <p>I've been working with Java, JSP, Oracle Database, and Apache Tomcat on a Patient Management System. I'm also exploring the planning and architecture of a Unified School Management System.</p>
+            <p>Outside web and application development, I'm interested in creating games and experimenting with Godot.</p>
+          </div>
+          <div class="panel quick-facts">
+            <div class="fact"><strong>Based in</strong><span>Bangladesh</span></div>
+            <div class="fact"><strong>Currently exploring</strong><span>Java, web development, system design</span></div>
+            <div class="fact"><strong>Also interested in</strong><span>Godot and game development</span></div>
+            <div class="fact"><strong>Approach</strong><span>Learn, build, improve</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Tools I work with</div>
+          <h2>Skills & Technologies</h2>
+          <p class="section-intro">A selection of technologies I've used or am currently exploring.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Languages & Web</h3>
+            <div class="tags"><span class="tag">Java</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">React</span></div>
+          </article>
+          <article class="skill-card">
+            <h3>Database & Server</h3>
+            <div class="tags"><span class="tag">Oracle Database</span><span class="tag">SQL</span><span class="tag">Apache Tomcat</span></div>
+          </article>
+          <article class="skill-card">
+            <h3>Tools & Platforms</h3>
+            <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Eclipse</span><span class="tag">Godot</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Things I'm building</div>
+          <h2>Featured Projects</h2>
+          <p class="section-intro">A few projects and areas of development I'm working on.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-icon" aria-hidden="true">🏥</div>
+            <h3>Patient Management System</h3>
+            <p>A healthcare management application focused on patient registration, doctor management, appointments, and feedback.</p>
+            <div class="tags"><span class="tag">Java</span><span class="tag">JSP</span><span class="tag">Oracle</span><span class="tag">Tomcat</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-icon" aria-hidden="true">🎓</div>
+            <h3>Unified School Management System</h3>
+            <p>An education management system concept focused on organizing academic and administrative processes.</p>
+            <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">SQL</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-icon" aria-hidden="true">🎮</div>
+            <h3>Godot Game Development</h3>
+            <p>Exploring gameplay mechanics, local multiplayer experiences, and 2D/3D game development with Godot.</p>
+            <div class="tags"><span class="tag">Godot</span><span class="tag">GDScript</span><span class="tag">Game Design</span></div>
+          </article>
+        </div>
+        <p class="note">Project descriptions are brief summaries. Add repository links, screenshots, and live demos as each project becomes public.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <div class="eyebrow">Let's connect</div>
+            <h2>Have a project or an idea?</h2>
+            <p>I'm always interested in learning, sharing ideas, and connecting with other developers.</p>
+            <div class="social-links">
+              <!-- Add your real profile URLs below when ready. -->
+              <a href="#" aria-label="Facebook link to be added">Facebook · add link</a>
+              <a href="#" aria-label="LinkedIn link to be added">LinkedIn · add link</a>
+              <a href="#" aria-label="Portfolio or website link to be added">Website · add link</a>
+              <a href="mailto:YOUR_EMAIL" aria-label="Email address to be added">Email · add address</a>
+            </div>
+          </div>
+          <a class="button primary" href="https://github.com/rafizaman-jsp" target="_blank" rel="noopener noreferrer">Visit GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> Md. Rafi. All rights reserved.</span>
+      <span>Designed and built with HTML, CSS & JavaScript.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
